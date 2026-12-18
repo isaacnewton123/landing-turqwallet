@@ -1,16 +1,16 @@
 import { ArrowUpRight } from 'lucide-react';
 import { SITE, SOCIAL_LINKS } from '../data/site';
 
-interface AwwwardsFooterProps {
+interface FooterProps {
   reducedMotion: boolean;
 }
 
 /**
- * Awwwards-style "Footer as Finale" composition:
+ * Full-viewport finale footer composition:
  * 12-column architectural grid, Social & Ecosystem links, giant edge-to-edge display wordmark,
  * and quiet colophon strip.
  */
-export default function AwwwardsFooter({ reducedMotion }: AwwwardsFooterProps) {
+export default function Footer({ reducedMotion }: FooterProps) {
   return (
     <footer
       aria-label="Site footer"

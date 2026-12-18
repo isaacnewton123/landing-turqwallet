@@ -336,7 +336,7 @@ export function dampFactor(lambda: number, dtSeconds: number): number {
 
 /**
  * Maps full-page normalized scroll progress across (chapterCount + 1) steps
- * — where the final step is the Awwwards Finale Footer — into the [0..1]
+ * — where the final step is the Finale Footer — into the [0..1]
  * vault disassembly progress across the 6 chapters.
  */
 export function stepProgressToVaultProgress(

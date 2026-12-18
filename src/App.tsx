@@ -20,7 +20,7 @@ import {
 import Header from './components/Header';
 import ChapterRail from './components/ChapterRail';
 import StaticVaultView from './components/StaticVaultView';
-import AwwwardsFooter from './components/AwwwardsFooter';
+import Footer from './components/Footer';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -72,7 +72,7 @@ export default function App() {
 
   /**
    * Smoothly steps window scroll to the exact ScrollTrigger anchor of any step
-   * (0..5 for vault chapters, 6 for the Awwwards Finale Footer).
+   * (0..5 for vault chapters, 6 for the Finale Footer).
    */
   const goToStep = useCallback(
     (targetIndex: number) => {
@@ -391,12 +391,12 @@ export default function App() {
           </div>
         </main>
 
-        <AwwwardsFooter reducedMotion={true} />
+        <Footer reducedMotion={true} />
       </div>
     );
   }
 
-  // Primary pinned 7-step 3D experience (6 calibrated chapters + Awwwards Finale Footer)
+  // Primary pinned 7-step 3D experience (6 calibrated chapters + Finale Footer)
   return (
     <div className="relative bg-[#07090D] text-[#EEF2F7]">
       <a href="#main-stage" className="skip-link">
@@ -426,7 +426,7 @@ export default function App() {
         </Suspense>
       )}
 
-      {/* Pinned scroll track (700vh = 6 chapters + 1 Awwwards Finale Footer) */}
+      {/* Pinned scroll track (700vh = 6 chapters + 1 Finale Footer) */}
       <main id="main-stage" ref={trackRef} className="relative z-10 h-[700vh] w-full">
         <div
           ref={stageRef}
@@ -442,7 +442,7 @@ export default function App() {
             className="stage-scrim-mobile pointer-events-none absolute inset-0 md:hidden"
           />
 
-          {/* Smooth obsidian veil that fades in behind the Awwwards Footer Finale */}
+          {/* Smooth obsidian veil that fades in behind the Finale Footer */}
           <div
             aria-hidden="true"
             className={`pointer-events-none absolute inset-0 z-10 bg-[#07090D]/88 transition-opacity duration-700 ease-out ${
@@ -457,7 +457,7 @@ export default function App() {
             </div>
           )}
 
-          {/* Active stage content (chapters 01..06 OR Awwwards Finale Footer) */}
+          {/* Active stage content (chapters 01..06 OR Finale Footer) */}
           <div
             ref={stageContentRef}
             className="relative z-20 flex h-full w-full flex-1 flex-col"
@@ -467,7 +467,7 @@ export default function App() {
                 <h1 className="sr-only">
                   {SITE.name}: {CHAPTERS[0].heading}
                 </h1>
-                <AwwwardsFooter reducedMotion={false} />
+                <Footer reducedMotion={false} />
               </>
             ) : (
               <div className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-end px-5 pt-20 pb-8 sm:px-8 sm:pb-10 md:justify-center md:pt-24 md:pb-16 lg:px-12">
