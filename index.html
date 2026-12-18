@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Turq Wallet | Post-Quantum Web Wallet for Stellar</title>
+    <meta
+      name="description"
+      content="Open-source, self-custody post-quantum web wallet and safe AI-agent MCP interface built for Stellar Protocol 30."
+    />
+    <link rel="canonical" href="https://turqwallet.xyz/" />
+    <link rel="icon" type="image/png" href="/icon1.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/icon0.svg" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="Turq" />
+    <link rel="manifest" href="/manifest.json" />
+
+    <!-- OpenGraph & Twitter Metadata -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Turq Wallet" />
+    <meta property="og:url" content="https://turqwallet.xyz/" />
+    <meta property="og:title" content="Turq Wallet | Post-Quantum Web Wallet for Stellar" />
+    <meta
+      property="og:description"
+      content="Open-source, self-custody post-quantum web wallet and safe AI-agent MCP interface built for Stellar Protocol 30."
+    />
+    <meta property="og:image" content="https://turqwallet.xyz/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Turq Wallet | Post-Quantum Web Wallet for Stellar" />
+    <meta
+      name="twitter:description"
+      content="Open-source, self-custody post-quantum web wallet and safe AI-agent MCP interface built for Stellar Protocol 30."
+    />
+    <meta name="twitter:image" content="https://turqwallet.xyz/og.png" />
+
+    <!-- Self-hosted WOFF2 Font Preloads (above-the-fold only) -->
+    <link
+      rel="preload"
+      href="/fonts/bricolage-grotesque-600-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/plus-jakarta-sans-400-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Turq Wallet",
+        "url": "https://turqwallet.xyz/",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Web",
+        "isAccessibleForFree": true,
+        "description": "Open-source, self-custody post-quantum web wallet and safe AI-agent MCP interface built for Stellar Protocol 30.",
+        "sameAs": [
+          "https://app.turqwallet.xyz",
+          "https://docs.turqwallet.xyz"
+        ]
+      }
+    </script>
+  </head>
+  <body style="background-color: #07090d; color: #eef2f7;">
+    <div id="root">
+      <!-- Semantic SSR-equivalent initial content for instant LCP, crawlers, and static audits -->
+      <a href="#main-stage" class="skip-link">Skip to content</a>
+      <header>
+        <a href="https://turqwallet.xyz/">
+          <img
+            src="/assets/dark-mode-logo.png"
+            alt="Turq Wallet emblem"
+            width="28"
+            height="28"
+          />
+          <span>Turq Wallet</span>
+        </a>
+        <nav aria-label="Primary navigation">
+          <a href="https://app.turqwallet.xyz" target="_blank" rel="noopener noreferrer">Launch App</a>
+          <a href="https://docs.turqwallet.xyz" target="_blank" rel="noopener noreferrer">Read Docs</a>
+        </nav>
+      </header>
+      <main id="main-stage">
+        <h1>A quantum-ready wallet, built for Stellar.</h1>
+        <p>
+          Turq is an open-source, self-custody web wallet with built-in AI assistant controls.
+          Create a post-quantum Stellar account right in your browser, with no extension to install.
+        </p>
+        <h2>Your 24 words stay only with you.</h2>
+        <p>
+          Your wallet starts from a standard 24-word recovery phrase encrypted on your device.
+          Restore the exact same Stellar account anywhere, while every signature happens locally in
+          your browser.
+        </p>
+        <h2>Safe access for AI assistants.</h2>
+        <p>
+          Connect Claude, Cursor, or custom AI agents using limited, revocable access tokens instead
+          of your recovery phrase. Set per-transfer caps, daily spending limits, and approved
+          destinations.
+        </p>
+        <h2>Protected today, ready for tomorrow.</h2>
+        <p>
+          Your account is secured on-chain by NIST-standardized ML-DSA-65 signatures. Use the
+          built-in Quantum Audit to check classic Stellar accounts for exposure and migrate funds
+          step by step.
+        </p>
+      </main>
+      <footer>
+        <p>Turq Wallet. Open source on Stellar Protocol 30.</p>
+      </footer>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

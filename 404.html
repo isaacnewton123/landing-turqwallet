@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>404 | Layer Not Found | Turq Wallet</title>
+    <meta
+      name="description"
+      content="The requested page could not be found inside the Turq Wallet vault. Return to the main overview or open the documentation."
+    />
+    <link rel="canonical" href="https://turqwallet.xyz/404.html" />
+    <link rel="icon" type="image/png" href="/icon1.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/icon0.svg" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="Turq" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta property="og:title" content="404 | Layer Not Found | Turq Wallet" />
+    <meta
+      property="og:description"
+      content="The requested page could not be found inside the Turq Wallet vault."
+    />
+    <meta property="og:image" content="https://turqwallet.xyz/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <style>
+      @font-face {
+        font-family: 'Bricolage Grotesque';
+        src: url('/fonts/bricolage-grotesque-600-normal.woff2') format('woff2');
+        font-weight: 600;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: 'Plus Jakarta Sans';
+        src: url('/fonts/plus-jakarta-sans-400-normal.woff2') format('woff2');
+        font-weight: 400;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: 'JetBrains Mono';
+        src: url('/fonts/jetbrains-mono-400-normal.woff2') format('woff2');
+        font-weight: 400;
+        font-display: swap;
+      }
+      :root {
+        --c-ground: #07090d;
+        --c-ink: #eef2f7;
+        --c-muted: #94a3b8;
+        --c-line: rgba(238, 242, 247, 0.14);
+        --c-accent: #38bdf8;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100svh;
+        background: var(--c-ground);
+        color: var(--c-ink);
+        font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        display: flex;
+        flex-direction: column;
+      }
+      header {
+        border-bottom: 1px solid var(--c-line);
+        padding: 1rem clamp(1.25rem, 4vw, 3rem);
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.65rem;
+        color: var(--c-ink);
+        text-decoration: none;
+        font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+        font-weight: 600;
+        min-height: 44px;
+      }
+      main {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        max-width: 720px;
+        padding: 3rem clamp(1.25rem, 4vw, 3rem);
+      }
+      .code {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.75rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--c-accent);
+        margin: 0 0 1rem;
+      }
+      h1 {
+        font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+        font-size: clamp(2.4rem, 5vw, 4.2rem);
+        line-height: 0.98;
+        letter-spacing: -0.035em;
+        margin: 0 0 1.25rem;
+      }
+      p {
+        color: var(--c-muted);
+        font-size: 1.05rem;
+        line-height: 1.6;
+        margin: 0 0 2rem;
+        max-width: 48ch;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.85rem;
+      }
+      a.btn {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 0.7rem 1.35rem;
+        border-radius: 2px;
+        font-size: 0.875rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: transform 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+      }
+      a.btn-primary {
+        background: var(--c-ink);
+        color: var(--c-ground);
+      }
+      a.btn-primary:hover, a.btn-primary:focus-visible {
+        background: var(--c-accent);
+        transform: translateY(-1px);
+      }
+      a.btn-secondary {
+        border: 1px solid rgba(238, 242, 247, 0.24);
+        color: var(--c-ink);
+      }
+      a.btn-secondary:hover, a.btn-secondary:focus-visible {
+        background: var(--c-ink);
+        color: var(--c-ground);
+        transform: translateY(-1px);
+      }
+      a:focus-visible {
+        outline: 2px solid var(--c-accent);
+        outline-offset: 3px;
+      }
+      footer {
+        border-top: 1px solid var(--c-line);
+        padding: 1.25rem clamp(1.25rem, 4vw, 3rem);
+        font-size: 0.75rem;
+        color: var(--c-muted);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a href="/" class="brand">
+        <img src="/assets/dark-mode-logo.png" alt="Turq Wallet emblem" width="28" height="28" />
+        <span>Turq Wallet</span>
+      </a>
+    </header>
+    <main>
+      <p class="code">Error 404 · Boundary Sealed</p>
+      <h1>This vault layer does not exist.</h1>
+      <p>
+        The route you requested is outside the Turq Wallet specification. Return to the main vault
+        overview, launch the web wallet, or inspect the documentation.
+      </p>
+      <div class="actions">
+        <a href="/" class="btn btn-primary">Return to Vault</a>
+        <a href="https://app.turqwallet.xyz" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Launch App</a>
+        <a href="https://docs.turqwallet.xyz" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Read Docs</a>
+      </div>
+    </main>
+    <footer>
+      Turq Wallet. Open source on Stellar Protocol 30.
+    </footer>
+  </body>
+</html>
