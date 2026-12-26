@@ -1,6 +1,6 @@
 # Turq Wallet Landing
 
-Landing page for **Turq Wallet** — an open-source, self-custody post-quantum web wallet and safe AI-agent MCP interface built for Stellar Protocol 30.
+Landing page for **Turq Wallet**, a self-custody post-quantum web wallet with scoped AI-agent controls built for Stellar Protocol 30.
 
 ## Tech Stack
 

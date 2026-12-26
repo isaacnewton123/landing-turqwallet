@@ -23,8 +23,8 @@ export const SITE = {
   docsUrl: 'https://docs.turqwallet.xyz',
   title: 'Turq Wallet | Post-Quantum Web Wallet for Stellar',
   description:
-    'Open-source, self-custody post-quantum web wallet and safe AI-agent MCP interface built for Stellar Protocol 30.',
-  tagline: 'Open-source, self-custody post-quantum web wallet on Stellar Protocol 30.',
+    'Self-custody post-quantum web wallet and scoped AI-agent controls built for Stellar Protocol 30.',
+  tagline: 'Self-custody post-quantum web wallet on Stellar Protocol 30.',
   modelPath: '/assets/turq-quantum-vault.glb',
   darkLogoPath: '/assets/dark-mode-logo.png',
   lightLogoPath: '/assets/light-mode-logo.png',
@@ -51,8 +51,8 @@ export const CHAPTERS: readonly ChapterContent[] = [
     navLabel: 'Overview',
     stratum: 'Assembled Vault',
     heading: 'A quantum-ready wallet, built for Stellar.',
-    body: 'Turq is an open-source, self-custody web wallet with built-in AI assistant controls. Create a post-quantum Stellar account right in your browser, with no extension to install.',
-    detail: 'Live on Stellar Testnet · Open source (MIT / Apache-2.0)',
+    body: 'Turq is a self-custody web wallet with built-in AI assistant controls. Create a post-quantum Stellar account right in your browser, with no extension to install.',
+    detail: 'Stellar Protocol 30 · Browser-native self-custody',
   },
   {
     id: 'local-keys',
@@ -95,8 +95,8 @@ export const CHAPTERS: readonly ChapterContent[] = [
     index: '06',
     navLabel: 'Ecosystem',
     stratum: 'Stellar Protocol 30',
-    heading: 'Explore Stellar apps, live on Testnet.',
-    body: 'Try savings vaults, attestations, and Stellar apps directly from the web wallet with sponsored test fees. Full technical specs, guides, and API details live in the documentation.',
+    heading: 'Explore Stellar apps directly in your wallet.',
+    body: 'Use savings vaults, on-chain attestations, and Stellar apps directly from your browser wallet with sponsored fees. Full guides and API references live in the documentation.',
     detail: 'app.turqwallet.xyz · docs.turqwallet.xyz',
   },
 ] as const;

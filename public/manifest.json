@@ -1,6 +1,6 @@
 {
-  "name": "LandingTurq",
-  "short_name": "TurqLandig",
+  "name": "Turq Wallet",
+  "short_name": "Turq",
   "icons": [
     {
       "src": "/web-app-manifest-192x192.png",
@@ -15,7 +15,7 @@
       "purpose": "maskable"
     }
   ],
-  "theme_color": "#ffffff",
-  "background_color": "#ffffff",
+  "theme_color": "#07090d",
+  "background_color": "#07090d",
   "display": "standalone"
 }

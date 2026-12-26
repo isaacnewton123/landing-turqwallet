@@ -25,10 +25,10 @@ export default function Footer({ reducedMotion }: FooterProps) {
         {/* Col 1-5: Statement & primary actions */}
         <div data-chapter-el className="md:col-span-5">
           <p className="font-mono-tech mb-3 text-xs tracking-[0.14em] text-[#38BDF8] uppercase sm:mb-4">
-            Stellar Protocol 30 · Live on Testnet
+            Stellar Protocol 30 · ML-DSA-65
           </p>
           <p className="font-display max-w-[20ch] text-2xl font-semibold leading-[1.06] tracking-[-0.03em] text-[#EEF2F7] sm:text-3xl lg:text-[2.15rem]">
-            Self-custody post-quantum wallet and safe AI-agent controls, open source.
+            Self-custody post-quantum wallet with built-in AI assistant controls.
           </p>
           <div className="mt-5 flex flex-nowrap items-center gap-2.5 sm:mt-6 sm:gap-3">
             <a
@@ -139,10 +139,6 @@ export default function Footer({ reducedMotion }: FooterProps) {
         >
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
             <span>© 2026 {SITE.name}</span>
-            <span aria-hidden="true" className="text-white/25">
-              ·
-            </span>
-            <span>Open source (MIT / Apache-2.0)</span>
           </div>
           <p className="font-mono-tech m-0 text-[11px] text-[#94A3B8]">
             Stellar Protocol 30 · ML-DSA-65 · MCP
