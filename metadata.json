@@ -1,0 +1,6 @@
+{
+  "name": "Turq Wallet",
+  "description": "Self-custody wallet live on Stellar Testnet with modern protection, a browser extension, savings app, and clear spending limits for AI assistants.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
