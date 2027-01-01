@@ -89,7 +89,7 @@ export function HeroSection({ selectedMode, onSelectMode }: HeroSectionProps) {
             </a>
 
             <a
-              href="#start"
+              href="#extension"
               className="editorial-link text-sm font-medium text-[#F2F5F4] transition-colors hover:text-[#5EEAD4]"
             >
               Get Extension

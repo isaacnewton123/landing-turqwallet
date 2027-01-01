@@ -59,28 +59,47 @@ export function ExtensionModal({ open, onClose }: ExtensionModalProps) {
           id="extension-modal-description"
           className="mt-3 text-sm leading-relaxed text-[#a6b7ba]"
         >
-          Pick your browser package from the official {TURQ_SITE.releaseVersion} release for
-          private approvals right on your device.
+          Install directly from Microsoft Edge Add-ons for one-click setup, or pick a desktop
+          package from the official {TURQ_SITE.releaseVersion} release for other browsers.
         </p>
 
         <ul className="mt-6 divide-y divide-[#f6f5f0]/10 border-y border-[#f6f5f0]/10">
-          {BROWSER_OPTIONS.map((browser) => (
-            <li key={browser.id} className="flex items-center justify-between gap-4 py-3.5">
-              <div>
-                <p className="text-sm font-medium text-[#f6f5f0]">{browser.name}</p>
-                <p className="text-xs text-[#a6b7ba]">{browser.note}</p>
-              </div>
-              <a
-                href={TURQ_SITE.releasesUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex shrink-0 items-center gap-1.5 text-xs font-medium text-[#2dd4bf] transition-colors hover:text-[#f6f5f0]"
-              >
-                <Download className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Download</span>
-              </a>
-            </li>
-          ))}
+          {BROWSER_OPTIONS.map((browser) => {
+            const isOfficialStore = Boolean(browser.badge);
+            return (
+              <li key={browser.id} className="flex items-center justify-between gap-4 py-3.5">
+                <div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <p className="text-sm font-medium text-[#f6f5f0]">{browser.name}</p>
+                    {browser.badge && (
+                      <span className="rounded-full border border-[#2dd4bf]/30 bg-[#2dd4bf]/10 px-2 py-0.5 text-[10px] font-medium tracking-[0.04em] text-[#5eead4]">
+                        {browser.badge}
+                      </span>
+                    )}
+                  </div>
+                  <p className="mt-0.5 text-xs text-[#a6b7ba]">{browser.note}</p>
+                </div>
+                <a
+                  href={browser.installUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex shrink-0 items-center gap-1.5 text-xs font-medium text-[#2dd4bf] transition-colors hover:text-[#f6f5f0]"
+                >
+                  {isOfficialStore ? (
+                    <>
+                      <span>Edge Add-ons</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </>
+                  ) : (
+                    <>
+                      <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>Download</span>
+                    </>
+                  )}
+                </a>
+              </li>
+            );
+          })}
         </ul>
 
         <div className="mt-6 flex flex-wrap items-center justify-between gap-4">

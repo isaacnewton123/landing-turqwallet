@@ -77,22 +77,40 @@ export function useGlobalScrollEngine(controlRef: React.MutableRefObject<LiveSta
       });
     }
 
+    // Helper to scroll accurately to a hash target (respecting scroll-margin-top and pin spacers)
+    const scrollToHash = (hash: string, immediate: boolean) => {
+      if (!hash || hash.length <= 1) return false;
+      const dest = document.getElementById(hash.slice(1));
+      if (!dest) return false;
+      const scrollMarginTop = parseFloat(window.getComputedStyle(dest).scrollMarginTop) || 0;
+      if (lenis) {
+        lenis.scrollTo(dest, {
+          offset: -scrollMarginTop,
+          duration: immediate ? 0 : 1.05,
+          immediate,
+        });
+      } else {
+        dest.scrollIntoView({ behavior: 'auto' });
+      }
+      return true;
+    };
+
     // Intercept internal hash anchor links so smooth navigation uses Lenis
     const onAnchorClick = (event: MouseEvent) => {
       const target = (event.target as HTMLElement | null)?.closest<HTMLAnchorElement>('a[href^="#"]');
       if (!target) return;
       const hash = target.getAttribute('href');
       if (!hash || hash.length <= 1) return;
-      const dest = document.getElementById(hash.slice(1));
-      if (!dest) return;
+      if (!scrollToHash(hash, false)) return;
       event.preventDefault();
-      if (lenis) {
-        lenis.scrollTo(dest, { duration: 1.05 });
-      } else {
-        dest.scrollIntoView({ behavior: 'auto' });
-      }
+      window.history.replaceState(null, '', hash);
     };
     document.addEventListener('click', onAnchorClick);
+
+    const onHashChange = () => {
+      scrollToHash(window.location.hash, false);
+    };
+    window.addEventListener('hashchange', onHashChange);
 
     const onProgrammaticScroll = (event: Event) => {
       const targetY = (event as CustomEvent<number>).detail;
@@ -162,6 +180,27 @@ export function useGlobalScrollEngine(controlRef: React.MutableRefObject<LiveSta
     ScrollTrigger.addEventListener('refresh', syncMetrics);
     syncMetrics();
 
+    // Handle direct visits to deep-link hashes (e.g. /#extension) after ScrollTrigger inserts pin spacers
+    let initialHashRaf = 0;
+    let userScrolled = false;
+    const markUserScrolled = () => {
+      userScrolled = true;
+    };
+    if (window.location.hash.length > 1) {
+      window.addEventListener('wheel', markUserScrolled, { passive: true, once: true });
+      window.addEventListener('touchstart', markUserScrolled, { passive: true, once: true });
+      window.addEventListener('pointerdown', markUserScrolled, { passive: true, once: true });
+      initialHashRaf = window.requestAnimationFrame(() => {
+        initialHashRaf = window.requestAnimationFrame(() => {
+          ScrollTrigger.refresh();
+          syncMetrics();
+          if (!userScrolled) {
+            scrollToHash(window.location.hash, true);
+          }
+        });
+      });
+    }
+
     const resizeObs = new ResizeObserver(() => {
       if (isRefreshing) return;
       const currentHeight = document.documentElement.scrollHeight;
@@ -171,7 +210,20 @@ export function useGlobalScrollEngine(controlRef: React.MutableRefObject<LiveSta
     });
     resizeObs.observe(document.body);
     window.addEventListener('resize', onResize, { passive: true });
-    document.fonts?.ready?.then(scheduleRefresh).catch(() => {});
+    document.fonts?.ready
+      ?.then(() => {
+        scheduleRefresh();
+        if (window.location.hash.length > 1 && !userScrolled) {
+          window.requestAnimationFrame(() => {
+            window.requestAnimationFrame(() => {
+              if (!userScrolled) {
+                scrollToHash(window.location.hash, true);
+              }
+            });
+          });
+        }
+      })
+      .catch(() => {});
 
     // Single synchronized GSAP ticker driving Lenis, clamped velocity, and progress bar
     let lastScrollY = window.scrollY;
@@ -214,8 +266,13 @@ export function useGlobalScrollEngine(controlRef: React.MutableRefObject<LiveSta
       triggers.forEach((t) => t.kill());
       lenis?.destroy();
       if (refreshRaf) window.cancelAnimationFrame(refreshRaf);
+      if (initialHashRaf) window.cancelAnimationFrame(initialHashRaf);
       resizeObs.disconnect();
       document.removeEventListener('click', onAnchorClick);
+      window.removeEventListener('hashchange', onHashChange);
+      window.removeEventListener('wheel', markUserScrolled);
+      window.removeEventListener('touchstart', markUserScrolled);
+      window.removeEventListener('pointerdown', markUserScrolled);
       window.removeEventListener('turq:scroll-to', onProgrammaticScroll);
       window.removeEventListener('resize', onResize);
       window.removeEventListener('scroll', onNativeScroll);

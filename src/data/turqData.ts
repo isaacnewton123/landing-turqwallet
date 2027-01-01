@@ -17,6 +17,7 @@ export const TURQ_LINKS = {
   supportPage: 'https://docs.turqwallet.xyz/support',
   serviceStatus: 'https://api.turqwallet.xyz/api/v1/health',
   releases: 'https://github.com/isaacnewton123/turq-wallet/releases/latest',
+  edgeAddons: 'https://microsoftedge.microsoft.com/addons/detail/turq-wallet/gcjdidlnolkjbiofiajgdeaepdmkcako',
   issues: 'https://github.com/isaacnewton123/turq-wallet/issues',
   telegram: 'https://t.me/turqwallet',
   x: 'https://x.com/turqwallet',
@@ -189,32 +190,72 @@ export interface BrowserOption {
   id: string;
   name: string;
   note: string;
+  badge?: string;
+  installUrl: string;
+  ctaLabel: string;
+  steps: readonly string[];
 }
 
 export const BROWSER_OPTIONS: BrowserOption[] = [
   {
+    id: 'edge',
+    name: 'Edge',
+    badge: 'Official Store',
+    note: 'Officially available on Microsoft Edge Add-ons for quick one-click install and private approvals.',
+    installUrl: TURQ_LINKS.edgeAddons,
+    ctaLabel: 'Install from Edge Add-ons',
+    steps: [
+      'Open Turq Wallet on Microsoft Edge Add-ons using the button below.',
+      'Click Get, then confirm Add extension when Edge asks.',
+      'Pin Turq to your toolbar and open it to create or restore your wallet.',
+    ],
+  },
+  {
     id: 'chrome',
     name: 'Chrome',
     note: 'Private approvals on your device, automatic lock, and easy site permissions.',
+    installUrl: TURQ_LINKS.releases,
+    ctaLabel: 'Download for Chrome',
+    steps: [
+      'Download the Chrome package (v0.1.6) from the official releases page and unzip it.',
+      'Open chrome://extensions in Chrome and turn on Developer mode.',
+      'Click Load unpacked, choose the unzipped folder, and pin Turq to your toolbar.',
+    ],
   },
   {
     id: 'brave',
     name: 'Brave',
     note: 'Works smoothly alongside Brave Shields with clear full-window confirmations.',
-  },
-  {
-    id: 'edge',
-    name: 'Edge',
-    note: 'Built for Edge desktop with side-panel access and automatic inactivity lock.',
+    installUrl: TURQ_LINKS.releases,
+    ctaLabel: 'Download for Brave',
+    steps: [
+      'Download the Brave package (v0.1.6) from the official releases page and unzip it.',
+      'Open brave://extensions in Brave and turn on Developer mode.',
+      'Click Load unpacked, choose the unzipped folder, and pin Turq to your toolbar.',
+    ],
   },
   {
     id: 'opera',
     name: 'Opera',
     note: 'Full desktop extension support with private approvals right inside your browser.',
+    installUrl: TURQ_LINKS.releases,
+    ctaLabel: 'Download for Opera',
+    steps: [
+      'Download the Opera package (v0.1.6) from the official releases page and unzip it.',
+      'Open opera://extensions in Opera and turn on Developer mode.',
+      'Click Load unpacked, choose the unzipped folder, and pin Turq to your toolbar.',
+    ],
   },
   {
     id: 'firefox',
     name: 'Firefox',
     note: 'Dedicated Firefox build with zero data collection and matching privacy controls.',
+    installUrl: TURQ_LINKS.releases,
+    ctaLabel: 'Download for Firefox',
+    steps: [
+      'Download the Firefox package (v0.1.6) from the official releases page.',
+      'Open about:debugging#/runtime/this-firefox in Firefox.',
+      'Click Load Temporary Add-on, select the downloaded file, and open Turq from your toolbar.',
+    ],
   },
 ];

@@ -10,6 +10,7 @@ export function StartSection({ onOpenExtension }: StartSectionProps) {
   const [browserId, setBrowserId] = useState(BROWSER_OPTIONS[0].id);
   const activeBrowser =
     BROWSER_OPTIONS.find((b) => b.id === browserId) ?? BROWSER_OPTIONS[0];
+  const isOfficialStore = Boolean(activeBrowser.badge);
 
   return (
     <section
@@ -92,17 +93,26 @@ export function StartSection({ onOpenExtension }: StartSectionProps) {
             funds to a Testnet address.
           </p>
 
-          {/* Browser Extension Selector (#extension anchor referenced by Quickstart docs) */}
+          {/* Browser Extension Selector & Install Steps (#extension anchor referenced by Quickstart docs) */}
           <div
             id="extension"
             data-reveal=""
             style={{ '--reveal-delay': '320ms' } as CSSProperties}
-            className="mt-12 scroll-mt-28 border-t border-[#F2F5F4]/12 pt-6"
+            className="mt-12 scroll-mt-24 border-t border-[#F2F5F4]/12 pt-6"
           >
+            <div className="flex flex-wrap items-center gap-3">
+              <p className="font-mono-tabular text-[11px] font-medium tracking-[0.18em] text-[#849693] uppercase">
+                Browser extension · Install steps
+              </p>
+              <span className="inline-flex items-center rounded-full border border-[#2DD4BF]/30 bg-[#2DD4BF]/10 px-2.5 py-0.5 text-[10px] font-medium tracking-[0.06em] text-[#5EEAD4]">
+                Live on Edge Add-ons
+              </span>
+            </div>
+
             <div
               role="tablist"
               aria-label="Supported browsers"
-              className="flex flex-wrap items-center gap-5"
+              className="mt-5 flex flex-wrap items-center gap-5"
             >
               {BROWSER_OPTIONS.map((browser) => {
                 const selected = browser.id === activeBrowser.id;
@@ -113,18 +123,75 @@ export function StartSection({ onOpenExtension }: StartSectionProps) {
                     role="tab"
                     aria-selected={selected}
                     onClick={() => setBrowserId(browser.id)}
-                    className={`text-xs font-medium tracking-[0.12em] uppercase transition-colors ${
+                    className={`inline-flex items-center gap-1.5 text-xs font-medium tracking-[0.12em] uppercase transition-colors ${
                       selected
                         ? 'text-[#5EEAD4] underline underline-offset-4'
                         : 'text-[#849693] hover:text-[#F2F5F4]'
                     }`}
                   >
-                    {browser.name}
+                    <span>{browser.name}</span>
+                    {browser.badge && (
+                      <span className="rounded-full border border-[#2DD4BF]/30 bg-[#2DD4BF]/10 px-1.5 py-0.5 text-[9px] font-medium tracking-[0.06em] text-[#5EEAD4] no-underline">
+                        Store
+                      </span>
+                    )}
                   </button>
                 );
               })}
             </div>
-            <p className="mt-3 text-sm text-[#93A4A1]">{activeBrowser.note}</p>
+
+            <p className="mt-3 text-sm leading-relaxed text-[#93A4A1]">{activeBrowser.note}</p>
+
+            <ol
+              aria-label={`${activeBrowser.name} install steps`}
+              className="mt-5 divide-y divide-[#F2F5F4]/10 border-y border-[#F2F5F4]/10"
+            >
+              {activeBrowser.steps.map((step, idx) => (
+                <li key={step} className="flex items-baseline gap-4 py-3">
+                  <span className="font-mono-tabular shrink-0 text-[11px] font-medium text-[#2DD4BF]">
+                    0{idx + 1}
+                  </span>
+                  <span className="text-sm leading-relaxed text-[#D8E2E0]">{step}</span>
+                </li>
+              ))}
+            </ol>
+
+            <div className="mt-5 flex flex-wrap items-center gap-5">
+              <a
+                href={activeBrowser.installUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={
+                  isOfficialStore
+                    ? 'btn-shimmer inline-flex items-center gap-2 rounded-full bg-[#2DD4BF] px-6 py-2.5 text-xs font-semibold tracking-wide text-[#060909] transition-colors hover:bg-[#5EEAD4]'
+                    : 'inline-flex items-center gap-2 rounded-full border border-[#F2F5F4]/24 px-5 py-2.5 text-xs font-medium tracking-wide text-[#F2F5F4] transition-colors hover:border-[#2DD4BF] hover:text-[#5EEAD4]'
+                }
+              >
+                {isOfficialStore ? (
+                  <>
+                    <span>{activeBrowser.ctaLabel}</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </>
+                ) : (
+                  <>
+                    <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>{activeBrowser.ctaLabel}</span>
+                  </>
+                )}
+              </a>
+
+              {!isOfficialStore && (
+                <a
+                  href={TURQ_LINKS.securityDisclosure}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="editorial-link text-xs font-medium text-[#93A4A1] transition-colors hover:text-[#F2F5F4]"
+                >
+                  How to verify downloads
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              )}
+            </div>
 
             <div className="mt-6 flex flex-wrap items-center gap-6 text-xs font-medium text-[#93A4A1]">
               <a
